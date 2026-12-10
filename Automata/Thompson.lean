@@ -18,8 +18,7 @@ inductive Regex where
 -- ══════════════════════════════════════════════
 -- 2. ESTRUTURA INTERMÉDIA DO NFA
 -- ══════════════════════════════════════════════
--- Como o tipo `NFA` em `NFA.lean` exige provas rigorosas (ex: `validTransitions`),
--- usamos um `RawNFA` durante o processo de construção algorítmica.
+-- O NFA que o algoritmo de Thompson monta: início, aceitação e transições.
 structure RawNFA where
   start       : State
   accept      : State
