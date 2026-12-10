@@ -85,13 +85,10 @@ Sem arquivo, o executável usa o programa de exemplo de `Main.lean`. Ele valida 
 ├── Tests.lean                 # Testes do parser e da AST (lake test)
 ├── docs/DECISOES.md           # Decisões do projeto e de onde vieram
 ├── Automata/
-│   ├── Common.lean            # Tipos base (State, Symbol, Transition) e predicados
-│   ├── NFA.lean               # Estrutura NFA com invariantes provadas + deltaNFA
-│   ├── DFA.lean               # Estrutura DFA (determinismo e totalidade) + deltaDFA
+│   ├── Common.lean            # Tipos base (State, Symbol, Transition)
 │   ├── Thompson.lean          # AST de Regex e algoritmo de Thompson (Regex → NFA)
 │   ├── Subset.lean            # Fecho-ε, move e construção de subconjuntos (NFA → DFA)
-│   ├── Simulation.lean        # Execução/aceitação de NFA e DFA sobre formas de onda
-│   └── SimulationTactics.lean # Macros de tática (portadas de Ltac do Coq)
+│   └── Minimize.lean          # Minimização do DFA (estados equivalentes viram um só)
 ├── lakefile.toml
 └── .github/workflows/lean_action_ci.yml  # CI: lake build a cada push/PR
 ```
@@ -100,12 +97,10 @@ Sem arquivo, o executável usa o programa de exemplo de `Main.lean`. Ele valida 
 
 ### 1. Biblioteca de autômatos (`Automata/`)
 
-- **`NFA` e `DFA` verificados.** As estruturas carregam provas das suas invariantes: estados sem repetição, estado inicial pertencente a `Q`, transições válidas sobre o alfabeto e estados de aceitação contidos em `Q`. O `DFA` exige ainda alvo único por `(estado, símbolo)` e função de transição total.
-- **Simulação** (`Simulation.lean`). Executa NFA e DFA sobre coleções de *waveforms* (sinais booleanos amostrados na borda de subida do `clk`) e define aceitação como proposições (`dfaAccepts` e `nfaAccepts`). A parte de waveforms e as táticas em `SimulationTactics.lean` são uma portabilidade de uma formalização anterior em Coq.
 - **Algoritmo de Thompson** (`Thompson.lean`). Define a AST `Regex` (`epsilon`, `literal`, `concat`, `union`, `star`) e a converte num `RawNFA` com transições `ε`. IDs únicos de estados vêm de uma mônada de estado (`BuilderM`).
 - **Construção de subconjuntos** (`Subset.lean`). Implementa o fecho-ε, `move` e o laço com *worklist* que gera um `RawDFA`. Conjuntos de estados ficam em forma canônica (lista ordenada sem duplicatas) para poderem ser comparados.
 
-`RawNFA` e `RawDFA` são versões "sem provas" usadas durante a construção algorítmica. As estruturas `NFA` e `DFA` verificadas ainda não são produzidas a partir delas.
+`RawNFA` e `RawDFA` guardam só estados e transições, sem provas.
 
 ### 2. Scanner do Mini-C (`Scanner/`)
 
@@ -242,6 +237,6 @@ lake lean Exemplos/Automata.lean
 
 - Escapes em string: só `\"`, `\\`, `\n` e `\t`; qualquer outro (`\u`, `\x`) é erro léxico (decisão D4 em aberto).
 - `epsilonClosure`, `subsetLoop` e `scanLoop` são `partial`, ou seja, não têm prova de terminação.
-- Não há prova formal de que o DFA gerado é equivalente ao NFA ou à regex. As estruturas verificadas `NFA`/`DFA` e o pipeline `Raw*` ainda não estão conectados.
+- Não há prova formal de que o DFA gerado é equivalente ao NFA ou à regex.
 - O motor de parser e o verificador de tipos são `partial`; o ponto fixo de FIRST e o fecho LR(1) não são.
 - Próximas fases do compilador: geração de código intermediário (**TAC — *Three-Address Code***), otimizações e geração de código alvo.
