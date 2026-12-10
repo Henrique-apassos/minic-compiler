@@ -1,5 +1,4 @@
 import Automata.Thompson
-import Automata.Subset
 -- ══════════════════════════════════════════════
 -- 1. TIPOS DE TOKENS (CATEGORIAS LÉXICAS)
 -- ══════════════════════════════════════════════

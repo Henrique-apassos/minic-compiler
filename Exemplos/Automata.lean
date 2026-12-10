@@ -2,7 +2,6 @@ import Automata.NFA
 import Automata.DFA
 import Automata.Thompson
 import Automata.Subset
-import Automata.Simulation
 
 -- Exemplos executáveis dos autômatos (NFA, DFA, Thompson, subconjuntos, simulação).
 -- Fora de `defaultTargets` de propósito: os `#eval` imprimem a cada compilação

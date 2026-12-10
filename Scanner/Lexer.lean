@@ -1,4 +1,5 @@
 import Scanner.Basic
+import Automata.Subset
 import Automata.Minimize
 import Std.Data.HashMap
 import Std.Data.HashSet

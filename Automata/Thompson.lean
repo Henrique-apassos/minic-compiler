@@ -1,5 +1,4 @@
 import Automata.Common
-import Automata.NFA
 
 -- ══════════════════════════════════════════════
 -- 1. ÁRVORE DE SINTAXE DA EXPRESSÃO REGULAR (AST)

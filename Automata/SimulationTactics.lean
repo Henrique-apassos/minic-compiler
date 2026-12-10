@@ -3,8 +3,6 @@
 -- Macros de tática equivalentes às Ltac do Coq.
 -- ─────────────────────────────────────────────
 
-import Automata.Common
-
 -- Coq: prove_wf_not_empty  →  simpl; lia
 -- Lean: `decide` ou `omega` resolvem metas de desigualdade em listas concretas.
 macro "prove_wf_not_empty" : tactic =>
